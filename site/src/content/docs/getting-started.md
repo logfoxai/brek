@@ -42,8 +42,8 @@ __default.json__
     "host": "localhost",
     "port": 5432,
     "user": "pguser",
-    "password": "pgpassword",
-  }
+    "password": "pgpassword"
+  },
   "port": 3000
 }
 ```

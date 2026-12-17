@@ -10,7 +10,7 @@ Submit a PR to add your own loaders to this list! 🚀
 
 ## Example
 
-_conf/default.json_
+_config/default.json_
 ```json
 {
   "foo": {
@@ -39,9 +39,9 @@ module.exports = {
 
 _index.ts_
 ```typescript
-import {getConf} from "brek";
+import {getConfig} from "brek";
 
-const {foo, bar} = getConf();
+const {foo, bar} = getConfig();
 
 console.log(foo); // secret_demo_us-west-2
 console.log(bar); // 52

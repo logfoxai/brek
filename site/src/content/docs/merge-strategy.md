@@ -14,9 +14,9 @@ Which of these sources to choose depends on the presence of certain `process.env
 
 | **process.env**              | **conf file**                          |
 | ---------------------------- | ---------------------------------------|
-| `ENVIRONMENT`, `NODE_ENV`    | `/conf/environments/[ENVIRONMENT].json`|
-| `DEPLOYMENT`                 | `/conf/deployments/[DEPLOYMENT].json`  |
-| `USER`                       | `/conf/users/[USER].json`              |
+| `ENVIRONMENT`, `NODE_ENV`    | `/config/environments/[ENVIRONMENT].json`|
+| `DEPLOYMENT`                 | `/config/deployments/[DEPLOYMENT].json`  |
+| `USER`                       | `/config/users/[USER].json`              |
 
 A few notes:
 

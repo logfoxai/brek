@@ -38,6 +38,11 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
+      # workflow_run checks out a sha, which is a detached HEAD. AutoRel reads
+      # the branch name to pick the next prerelease channel.
+      - name: Name the release branch
+        run: git checkout -B "${{ github.event.workflow_run.head_branch }}"
+
       - uses: actions/setup-node@v6
         with:
           node-version: '24'   # npm 11+ required for trusted publishing (OIDC)
