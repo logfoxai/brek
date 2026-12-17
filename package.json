@@ -2,7 +2,7 @@
   "name": "brek",
   "private": false,
   "version": "0.0.0-autorel",
-  "description": "  ",
+  "description": "Structured, typed config for Node.js, with loaders for secrets.",
   "license": "MIT",
   "author": "Marc H. Weiner <mhweiner234@gmail.com> (https://mhweiner.com)",
   "main": "./dist/index.js",
@@ -12,6 +12,7 @@
   },
   "types": "dist/index.d.ts",
   "files": [
+    "AGENTS.md",
     "bin",
     "dist",
     "!dist/**/*.map",
@@ -21,17 +22,25 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mhweiner/brek.git"
+    "url": "git+https://github.com/logfoxai/brek.git"
   },
   "scripts": {
     "prepare": "npm run build",
     "test": "kizu 'src/**/*.spec.ts'",
+    "lint:check": "eslint .",
+    "typecheck:site": "npm run astro:sync && tsc --noEmit -p site/tsconfig.json",
+    "astro:sync": "astro sync --root site",
+    "dev": "oss-docs dev",
+    "astro:build": "astro build --root site",
     "lint": "eslint . --fix",
     "build": "tsc -p tsconfig.build.json",
     "test:int": "BREK_CONFIG_DIR=integration-tests/config BREK_WRITE_DIR=integration-tests/config BREK_LOADERS_FILE_PATH=integration-tests/brek.loaders.js kizu 'integration-tests/**/*.spec.ts'",
-    "validate": "npm run build && npm run lint && npm test && npm run test:int"
+    "validate": "npm run lint && npm run build && npm test && npm run test:int && npm run typecheck:site && npm run astro:build && node site/scripts/assert-splash-page.mjs"
   },
-  "homepage": "https://github.com/mhweiner/brek",
+  "homepage": "https://brek.logfox.ai",
+  "directories": {
+    "doc": "site/src/content/docs"
+  },
   "keywords": [
     "config",
     "configuration",
@@ -56,7 +65,10 @@
     "lambdaconf"
   ],
   "devDependencies": {
+    "@astrojs/starlight": "0.42.0",
+    "@logfox/oss-docs": "0.4.0",
     "@types/node": "^22.0.0",
+    "astro": "7.2.10",
     "cjs-mock": "^1.4.14",
     "eslint": "^10.0.0",
     "kizu": "^4.0.0",

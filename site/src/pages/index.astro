@@ -1,0 +1,119 @@
+---
+import {LinkButton} from '@astrojs/starlight/components';
+import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
+import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
+import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+
+const files = [
+    {
+        id: 'json',
+        label: 'config/default.json',
+        lang: 'json',
+        code: `{
+  "postgres": {
+    "host": "localhost",
+    "port": 5432,
+    "user": "pguser",
+    "password": {
+      "[awsSecret]": {"key": "db-password"}
+    }
+  },
+  "port": 3000
+}
+`,
+    },
+    {
+        id: 'ts',
+        label: 'app.ts',
+        lang: 'typescript',
+        code: `import {getConfig} from 'brek';
+
+const {postgres, port} = getConfig();
+
+console.log(postgres.host); // "localhost"
+console.log(postgres.password); // the secret from AWS Secrets Manager
+console.log(port); // 3000
+console.log(postgres.bar); // undefined, and TypeScript errors at compile time
+`,
+    },
+];
+---
+
+<SplashPage
+    title="brek — structured config for Node"
+    description="Structured config for Node. JSON committed with the code, a generated type, and secrets such as AWS Secrets Manager. A missing key fails the build instead of production."
+>
+    <SplashHero meta={['No dependencies', 'TypeScript', 'MIT']}>
+        Structured config, not env files
+        <Fragment slot="lead">
+            Settings live in JSON, committed with the code. Brek writes the TypeScript type, so a
+            missing or misspelled key fails the build instead of production. Ideal for dynamic
+            environments and securely managing secrets like those in <a href="https://github.com/logfoxai/brek-loader-aws-secrets-manager">AWS Secrets Manager</a>.
+        </Fragment>
+        <Fragment slot="actions">
+            <LinkButton
+                href="/getting-started/"
+                variant="primary"
+                icon="right-arrow"
+                class="sl-link-button--forward"
+            >
+                Get started
+            </LinkButton>
+            <LinkButton href="https://github.com/logfoxai/brek" variant="secondary" icon="github">
+                GitHub
+            </LinkButton>
+        </Fragment>
+    </SplashHero>
+
+    <div class="splash-home">
+        <section class="splash__code">
+            <h2>One object, typed</h2>
+            <CodeTabs files={files} defaultId="json" label="Config and a caller" />
+            <p>
+                <code>password</code> is an <a href="/loaders/"><code>[awsSecret]</code> loader</a>.
+            </p>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Out-of-the-box TypeScript support</h2>
+            <ul>
+                <li>Turn runtime errors into compile-time errors. Brek writes a TypeScript type for the configuration object.</li>
+            </ul>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Easy to use, and stable</h2>
+            <ul>
+                <li>All settings live in simple, logic-free <code>.json</code> files.</li>
+                <li>Adds structure and organization to your configuration.</li>
+                <li>See what is being overridden, and where.</li>
+                <li>Small, modular, and unit-tested. <strong>No dependencies.</strong></li>
+            </ul>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Flexible and powerful</h2>
+            <ul>
+                <li>
+                    Environment, deployment, and user, with a <a href="/merge-strategy/">sensible merge strategy</a>.
+                </li>
+                <li>
+                    <a href="/cli-env-overrides/">Overrides via the CLI</a> without polluting the argument namespace.
+                </li>
+                <li>Fast. Runtime work happens once, during app startup.</li>
+                <li>
+                    Put <a href="/environment-variables/">environment variables</a> directly in the JSON.
+                </li>
+            </ul>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Dynamic loading</h2>
+            <ul>
+                <li>The database password above is the pattern: a loader name in brackets, arguments beside it, a string back.</li>
+                <li>AWS Secrets Manager, AWS Parameter Store, HashiCorp Vault, or your own function.</li>
+                <li>The config file stays free of code. Loaders are a small plugin you can share and reuse.</li>
+            </ul>
+        </section>
+    </div>
+</SplashPage>

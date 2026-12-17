@@ -6,3 +6,5 @@ dist
 coverage
 .vscode
 integration-tests/config/Config.d.ts
+site/docs-site
+site/.astro
