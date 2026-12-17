@@ -4,7 +4,7 @@
     <source srcset="assets/brek-lockup-light.svg" media="(prefers-color-scheme: light)" />
     <img src="assets/brek-lockup-light.svg" height="56" alt="brek" />
   </picture>
-  <h3 align="center">Typed config for Node, including secrets.</h3>
+  <h3 align="center">Structured config for Node, not a pile of env files.</h3>
   <p align="center">
     <a href="https://brek.logfox.ai">brek.logfox.ai</a>
   </p>
@@ -13,11 +13,9 @@
 [![CI](https://github.com/logfoxai/brek/actions/workflows/ci.yml/badge.svg)](https://github.com/logfoxai/brek/actions/workflows/ci.yml)
 [![AutoRel](https://img.shields.io/badge/%F0%9F%9A%80%20AutoRel-2D4DDE)](https://github.com/logfoxai/autorel)
 
-Brek is a structured, typed config loader for Node.js — ideal for dynamic environments and securely managing secrets like those in [AWS Secrets Manager](https://github.com/logfoxai/brek-loader-aws-secrets-manager).
+Settings live in JSON, committed with the code. Brek writes the TypeScript type, so a missing or misspelled key fails the build instead of production.
 
 Brek stands for **B**locking **R**esolution of **E**nvironment **K**eys.
-
-The database password is a loader. It is not a string in the file.
 
 _config/default.json_
 
@@ -48,7 +46,7 @@ console.log(port); // 3000
 console.log(postgres.bar); // undefined, and TypeScript errors at compile time
 ```
 
-`[awsSecret]` runs at startup. Brek calls AWS Secrets Manager and `postgres.password` is the secret string. Host, port, and user stay in the JSON. Parameter Store, Vault, and a function you write use the same brackets.
+`password` is an [`[awsSecret]` loader](site/src/content/docs/loaders.md).
 
 ## Features
 

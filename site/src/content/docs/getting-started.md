@@ -33,7 +33,7 @@ root/
 
 Only `default.json` is required, which is placed at the root of your `config` folder. 
 
-Here's a simple example. The database password is a loader, not a string in the file:
+Here's a simple example.
 
 __default.json__
 ```json

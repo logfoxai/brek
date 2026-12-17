@@ -7,8 +7,8 @@ export default defineConfig(
         site: 'https://brek.logfox.ai',
         repo: 'logfoxai/brek',
         description:
-            'Structured, typed config for Node.js. JSON files, environment overrides, and loaders for secrets.',
-        ogImageAlt: 'brek — typed config for Node',
+            'Structured config for Node. JSON committed with the code, a generated type, and loaders for secrets. A missing key fails the build instead of production.',
+        ogImageAlt: 'brek — structured config for Node',
         search: {
             lead: 'Search config, loaders, the CLI, and more.',
             suggestions: ['config', 'loaders', 'merge', 'lambda', 'cli'],

@@ -40,14 +40,14 @@ console.log(postgres.bar); // undefined, and TypeScript errors at compile time
 ---
 
 <SplashPage
-    title="brek — typed config for Node"
-    description="A structured, typed config loader for Node.js. Ideal for dynamic environments and secrets such as AWS Secrets Manager."
+    title="brek — structured config for Node"
+    description="Structured config for Node. JSON committed with the code, a generated type, and loaders for secrets. A missing key fails the build instead of production."
 >
     <SplashHero meta={['No dependencies', 'TypeScript', 'MIT']}>
-        Typed config, including secrets
+        Structured config, not env files
         <Fragment slot="lead">
-            A structured, typed config loader for Node.js — ideal for dynamic environments and
-            securely managing secrets like those in <a href="https://github.com/logfoxai/brek-loader-aws-secrets-manager">AWS Secrets Manager</a>.
+            Settings live in JSON, committed with the code. Brek writes the TypeScript type, so a
+            missing or misspelled key fails the build instead of production.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton
@@ -66,11 +66,11 @@ console.log(postgres.bar); // undefined, and TypeScript errors at compile time
 
     <div class="splash-home">
         <section class="splash__code">
-            <h2>The password is not in the file</h2>
-            <p>
-                Brek stands for <strong>B</strong>locking <strong>R</strong>esolution of <strong>E</strong>nvironment <strong>K</strong>eys. Host, port, and user stay in <code>default.json</code>. <code>password</code> is an <code>[awsSecret]</code> loader: at startup brek calls <a href="https://github.com/logfoxai/brek-loader-aws-secrets-manager">AWS Secrets Manager</a> and replaces that object with the string it returns. <code>getConfig().postgres.password</code> is the secret. Parameter Store, Vault, and a function you write use the same brackets. The signature lives on <a href="/loaders/">Loaders</a>.
-            </p>
+            <h2>One object, typed</h2>
             <CodeTabs files={files} defaultId="json" label="Config and a caller" />
+            <p>
+                <code>password</code> is an <a href="/loaders/"><code>[awsSecret]</code> loader</a>.
+            </p>
         </section>
 
         <section class="splash__prose">
