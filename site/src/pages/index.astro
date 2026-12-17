@@ -10,13 +10,15 @@ const files = [
         label: 'config/default.json',
         lang: 'json',
         code: `{
-  "foo": "bar",
-  "baz": {
-    "qux": 42
+  "postgres": {
+    "host": "localhost",
+    "port": 5432,
+    "user": "pguser",
+    "password": {
+      "[awsSecret]": {"key": "db-password"}
+    }
   },
-  "quux": {
-    "[awsSecret]": {"key": "demo"}
-  }
+  "port": 3000
 }
 `,
     },
@@ -26,14 +28,12 @@ const files = [
         lang: 'typescript',
         code: `import {getConfig} from 'brek';
 
-const {foo, baz, quux} = getConfig();
+const {postgres, port} = getConfig();
 
-console.log(foo); // "bar"
-console.log(baz.qux); // 42
-console.log(quux); // "secret_demo"
-console.log(baz.bar); // undefined, and TypeScript errors at compile time
-
-// Full autocompletion and type safety.
+console.log(postgres.host); // "localhost"
+console.log(postgres.password); // the secret from AWS Secrets Manager
+console.log(port); // 3000
+console.log(postgres.bar); // undefined, and TypeScript errors at compile time
 `,
     },
 ];
@@ -66,11 +66,11 @@ console.log(baz.bar); // undefined, and TypeScript errors at compile time
 
     <div class="splash-home">
         <section class="splash__code">
-            <h2>One object, typed</h2>
+            <h2>The password is not in the file</h2>
             <p>
-                Brek stands for <strong>B</strong>locking <strong>R</strong>esolution of <strong>E</strong>nvironment <strong>K</strong>eys. <code>default.json</code> is the whole shape. <code>getConfig()</code> returns it, with secrets already filled in.
+                Brek stands for <strong>B</strong>locking <strong>R</strong>esolution of <strong>E</strong>nvironment <strong>K</strong>eys. Host, port, and user stay in <code>default.json</code>. <code>password</code> is an <code>[awsSecret]</code> loader: at startup brek calls <a href="https://github.com/logfoxai/brek-loader-aws-secrets-manager">AWS Secrets Manager</a> and replaces that object with the string it returns. <code>getConfig().postgres.password</code> is the secret. Parameter Store, Vault, and a function you write use the same brackets. The signature lives on <a href="/loaders/">Loaders</a>.
             </p>
-            <CodeTabs files={files} defaultId="ts" label="Config and a caller" />
+            <CodeTabs files={files} defaultId="json" label="Config and a caller" />
         </section>
 
         <section class="splash__prose">
@@ -109,11 +109,9 @@ console.log(baz.bar); // undefined, and TypeScript errors at compile time
         <section class="splash__prose">
             <h2>Dynamic loading</h2>
             <ul>
+                <li>The database password above is the pattern: a loader name in brackets, arguments beside it, a string back.</li>
                 <li>AWS Secrets Manager, AWS Parameter Store, HashiCorp Vault, or your own function.</li>
-                <li>
-                    Custom logic lives in <a href="/loaders/">loaders</a>. The config file stays free of code.
-                </li>
-                <li>A small plugin interface you can share and reuse.</li>
+                <li>The config file stays free of code. Loaders are a small plugin you can share and reuse.</li>
             </ul>
         </section>
     </div>

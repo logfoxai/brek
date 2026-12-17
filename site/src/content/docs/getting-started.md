@@ -33,7 +33,7 @@ root/
 
 Only `default.json` is required, which is placed at the root of your `config` folder. 
 
-Here's a simple example:
+Here's a simple example. The database password is a loader, not a string in the file:
 
 __default.json__
 ```json
@@ -42,13 +42,17 @@ __default.json__
     "host": "localhost",
     "port": 5432,
     "user": "pguser",
-    "password": "pgpassword"
+    "password": {
+      "[awsSecret]": {"key": "db-password"}
+    }
   },
   "port": 3000
 }
 ```
 
-To learn more how this works, see [merge strategy](./merge-strategy.md) and [configuration rules](./configuration-rules.md). Also, don't forget to check out [loaders](./loaders.md) for dynamic runtime configuration! 🚀
+`[awsSecret]` runs at startup. Brek calls [AWS Secrets Manager](https://github.com/logfoxai/brek-loader-aws-secrets-manager) and replaces that object with the secret string, so `postgres.password` is the secret by the time your code reads it. Host, port, and user stay in the JSON. Parameter Store, Vault, and a function you write use the same brackets. The function signature and `brek.loaders.js` are on the [Loaders](./loaders.md) page.
+
+A later file can still override the host. The password loader in `default.json` keeps running. See [merge strategy](./merge-strategy.md) and [configuration rules](./configuration-rules.md).
 
 ### 3. Call `brek write-types` when your configuration changes to generate the type declaration file
 
@@ -114,9 +118,11 @@ Example:
 ```typescript
 import {getConfig} from "brek";
 
-const config = getConfig(); // type of Config
+const {postgres, port} = getConfig();
 
-// Enjoy full autocompletion and type safety! 🚀
+console.log(postgres.host); // "localhost"
+console.log(postgres.password); // the secret from AWS Secrets Manager
+console.log(port); // 3000
 ```
 
 If you need the type interface, you can import it:

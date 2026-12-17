@@ -17,17 +17,21 @@ Brek is a structured, typed config loader for Node.js — ideal for dynamic envi
 
 Brek stands for **B**locking **R**esolution of **E**nvironment **K**eys.
 
+The database password is a loader. It is not a string in the file.
+
 _config/default.json_
 
 ```json
 {
-  "foo": "bar",
-  "baz": {
-    "qux": 42
+  "postgres": {
+    "host": "localhost",
+    "port": 5432,
+    "user": "pguser",
+    "password": {
+      "[awsSecret]": {"key": "db-password"}
+    }
   },
-  "quux": {
-    "[awsSecret]": {"key": "demo"}
-  }
+  "port": 3000
 }
 ```
 
@@ -36,13 +40,15 @@ _app.ts_
 ```typescript
 import {getConfig} from 'brek';
 
-const {foo, baz, quux} = getConfig();
+const {postgres, port} = getConfig();
 
-console.log(foo); // "bar"
-console.log(baz.qux); // 42
-console.log(quux); // "secret_demo"
-console.log(baz.bar); // undefined, and TypeScript errors at compile time
+console.log(postgres.host); // "localhost"
+console.log(postgres.password); // the secret from AWS Secrets Manager
+console.log(port); // 3000
+console.log(postgres.bar); // undefined, and TypeScript errors at compile time
 ```
+
+`[awsSecret]` runs at startup. Brek calls AWS Secrets Manager and `postgres.password` is the secret string. Host, port, and user stay in the JSON. Parameter Store, Vault, and a function you write use the same brackets.
 
 ## Features
 
