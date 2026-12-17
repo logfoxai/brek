@@ -4,7 +4,7 @@ Loaders are custom functions that are called during startup (run-time). This can
 
 ## Available Loaders
 
-- [`awsSecret`](https://github.com/mhweiner/brek-loader-aws-secrets-manager): Fetches a secret from AWS Secrets Manager.
+- [`awsSecret`](https://github.com/logfoxai/brek-loader-aws-secrets-manager): Fetches a secret from AWS Secrets Manager.
 
 Submit a PR to add your own loaders to this list! 🚀
 

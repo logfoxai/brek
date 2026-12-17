@@ -1,0 +1,87 @@
+---
+import {LinkButton} from '@astrojs/starlight/components';
+import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
+import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
+import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+
+const files = [
+    {
+        id: 'json',
+        label: 'config/default.json',
+        lang: 'json',
+        code: `{
+  "foo": "bar",
+  "baz": { "qux": 42 },
+  "quux": { "[awsSecret]": { "key": "demo" } }
+}
+`,
+    },
+    {
+        id: 'ts',
+        label: 'app.ts',
+        lang: 'typescript',
+        code: `import {getConfig} from 'brek';
+
+const {foo, baz, quux} = getConfig();
+`,
+    },
+];
+---
+
+<SplashPage
+    title="brek — typed config for Node"
+    description="Structured, typed config for Node.js. JSON files, environment overrides, and loaders for secrets such as AWS Secrets Manager."
+>
+    <SplashHero meta={['No dependencies', 'TypeScript', 'MIT']}>
+        Typed config, including secrets
+        <Fragment slot="lead">
+            JSON files, merged per environment, with a generated TypeScript type. Loaders fill in
+            secrets at startup.
+        </Fragment>
+        <Fragment slot="actions">
+            <LinkButton
+                href="/getting-started/"
+                variant="primary"
+                icon="right-arrow"
+                class="sl-link-button--forward"
+            >
+                Get started
+            </LinkButton>
+            <LinkButton href="https://github.com/logfoxai/brek" variant="secondary" icon="github">
+                GitHub
+            </LinkButton>
+        </Fragment>
+    </SplashHero>
+
+    <div class="splash-home">
+        <section class="splash__code">
+            <h2>One object, typed</h2>
+            <p>
+                <code>default.json</code> is the whole shape. Other files only override it.
+                <code>getConfig()</code> returns that object.
+            </p>
+            <CodeTabs files={files} defaultId="json" label="Config and a caller" />
+        </section>
+
+        <section class="splash__prose">
+            <h2>What gets merged</h2>
+            <p>
+                Later sources win: <code>default.json</code>, then the environment file, the deployment
+                file, the user file, then <code>BREK</code> JSON from the environment. Arrays and
+                loaders are replaced, not deep-merged. See <a href="/merge-strategy/">Merge strategy</a>.
+            </p>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Loaders</h2>
+            <p>
+                A value like <code>[awsSecret]</code> is a function that runs at startup and must
+                return a string. The config file stays free of code. See <a href="/loaders/">Loaders</a>.
+            </p>
+            <p>
+                Brek stands for <strong>B</strong>locking <strong>R</strong>esolution of
+                <strong>E</strong>nvironment <strong>K</strong>eys.
+            </p>
+        </section>
+    </div>
+</SplashPage>

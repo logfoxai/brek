@@ -1,4 +1,4 @@
-# Getting Started
+# Getting started
 
 Using `brek` is simple, we promise. Here's a quick guide to get you started.
 
@@ -48,7 +48,7 @@ __default.json__
 }
 ```
 
-To learn more how this works, see [merge strategy](../README#configuration-merge-strategy) and [configuration rules](../README.md#configuration-rules). Also, don't forget to check out [loaders](#loaders) for dynamic runtime configuration! 🚀
+To learn more how this works, see [merge strategy](./merge-strategy.md) and [configuration rules](./configuration-rules.md). Also, don't forget to check out [loaders](./loaders.md) for dynamic runtime configuration! 🚀
 
 ### 3. Call `brek write-types` when your configuration changes to generate the type declaration file
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .ink { color: #10131a; }
+    @media (prefers-color-scheme: dark) { .ink { color: #f4f6fb; } }
+  </style>
+  <path class="ink" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M40 6H37Q29 6 29 14V23Q29 32 20 32Q29 32 29 41V50Q29 58 37 58H40"/>
+</svg>
