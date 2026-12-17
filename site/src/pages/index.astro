@@ -11,8 +11,12 @@ const files = [
         lang: 'json',
         code: `{
   "foo": "bar",
-  "baz": { "qux": 42 },
-  "quux": { "[awsSecret]": { "key": "demo" } }
+  "baz": {
+    "qux": 42
+  },
+  "quux": {
+    "[awsSecret]": {"key": "demo"}
+  }
 }
 `,
     },
@@ -23,6 +27,13 @@ const files = [
         code: `import {getConfig} from 'brek';
 
 const {foo, baz, quux} = getConfig();
+
+console.log(foo); // "bar"
+console.log(baz.qux); // 42
+console.log(quux); // "secret_demo"
+console.log(baz.bar); // undefined, and TypeScript errors at compile time
+
+// Full autocompletion and type safety.
 `,
     },
 ];
@@ -30,13 +41,13 @@ const {foo, baz, quux} = getConfig();
 
 <SplashPage
     title="brek — typed config for Node"
-    description="Structured, typed config for Node.js. JSON files, environment overrides, and loaders for secrets such as AWS Secrets Manager."
+    description="A structured, typed config loader for Node.js. Ideal for dynamic environments and secrets such as AWS Secrets Manager."
 >
     <SplashHero meta={['No dependencies', 'TypeScript', 'MIT']}>
         Typed config, including secrets
         <Fragment slot="lead">
-            JSON files, merged per environment, with a generated TypeScript type. Loaders fill in
-            secrets at startup.
+            A structured, typed config loader for Node.js — ideal for dynamic environments and
+            securely managing secrets like those in <a href="https://github.com/logfoxai/brek-loader-aws-secrets-manager">AWS Secrets Manager</a>.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton
@@ -57,29 +68,53 @@ const {foo, baz, quux} = getConfig();
         <section class="splash__code">
             <h2>One object, typed</h2>
             <p>
-                <code>default.json</code> is the whole shape. Other files only override it. <code>getConfig()</code> returns that object.
+                Brek stands for <strong>B</strong>locking <strong>R</strong>esolution of <strong>E</strong>nvironment <strong>K</strong>eys. <code>default.json</code> is the whole shape. <code>getConfig()</code> returns it, with secrets already filled in.
             </p>
-            <CodeTabs files={files} defaultId="json" label="Config and a caller" />
+            <CodeTabs files={files} defaultId="ts" label="Config and a caller" />
         </section>
 
         <section class="splash__prose">
-            <h2>What gets merged</h2>
-            <p>
-                Later sources win: <code>default.json</code>, then the environment file, the deployment
-                file, the user file, then <code>BREK</code> JSON from the environment. Arrays and
-                loaders are replaced, not deep-merged. See <a href="/merge-strategy/">Merge strategy</a>.
-            </p>
+            <h2>Out-of-the-box TypeScript support</h2>
+            <ul>
+                <li>Turn runtime errors into compile-time errors. Brek writes a TypeScript type for the configuration object.</li>
+            </ul>
         </section>
 
         <section class="splash__prose">
-            <h2>Loaders</h2>
-            <p>
-                A value like <code>[awsSecret]</code> is a function that runs at startup and must
-                return a string. The config file stays free of code. See <a href="/loaders/">Loaders</a>.
-            </p>
-            <p>
-                Brek stands for <strong>B</strong>locking <strong>R</strong>esolution of <strong>E</strong>nvironment <strong>K</strong>eys.
-            </p>
+            <h2>Easy to use, and stable</h2>
+            <ul>
+                <li>All settings live in simple, logic-free <code>.json</code> files.</li>
+                <li>Adds structure and organization to your configuration.</li>
+                <li>See what is being overridden, and where.</li>
+                <li>Small, modular, and unit-tested. <strong>No dependencies.</strong></li>
+            </ul>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Flexible and powerful</h2>
+            <ul>
+                <li>
+                    Environment, deployment, and user, with a <a href="/merge-strategy/">sensible merge strategy</a>.
+                </li>
+                <li>
+                    <a href="/cli-env-overrides/">Overrides via the CLI</a> without polluting the argument namespace.
+                </li>
+                <li>Fast. Runtime work happens once, during app startup.</li>
+                <li>
+                    Put <a href="/environment-variables/">environment variables</a> directly in the JSON.
+                </li>
+            </ul>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Dynamic loading</h2>
+            <ul>
+                <li>AWS Secrets Manager, AWS Parameter Store, HashiCorp Vault, or your own function.</li>
+                <li>
+                    Custom logic lives in <a href="/loaders/">loaders</a>. The config file stays free of code.
+                </li>
+                <li>A small plugin interface you can share and reuse.</li>
+            </ul>
         </section>
     </div>
 </SplashPage>

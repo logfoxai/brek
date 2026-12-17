@@ -13,15 +13,62 @@
 [![CI](https://github.com/logfoxai/brek/actions/workflows/ci.yml/badge.svg)](https://github.com/logfoxai/brek/actions/workflows/ci.yml)
 [![AutoRel](https://img.shields.io/badge/%F0%9F%9A%80%20AutoRel-2D4DDE)](https://github.com/logfoxai/autorel)
 
-Brek loads JSON config, merges environment, deployment, and user overrides, and resolves loaders before your process handles a request. It writes a TypeScript type for that object, so a missing key is a compile error.
+Brek is a structured, typed config loader for Node.js — ideal for dynamic environments and securely managing secrets like those in [AWS Secrets Manager](https://github.com/logfoxai/brek-loader-aws-secrets-manager).
 
 Brek stands for **B**locking **R**esolution of **E**nvironment **K**eys.
+
+_config/default.json_
+
+```json
+{
+  "foo": "bar",
+  "baz": {
+    "qux": 42
+  },
+  "quux": {
+    "[awsSecret]": {"key": "demo"}
+  }
+}
+```
+
+_app.ts_
 
 ```typescript
 import {getConfig} from 'brek';
 
 const {foo, baz, quux} = getConfig();
+
+console.log(foo); // "bar"
+console.log(baz.qux); // 42
+console.log(quux); // "secret_demo"
+console.log(baz.bar); // undefined, and TypeScript errors at compile time
 ```
+
+## Features
+
+### Out-of-the-box TypeScript support
+
+- Turn runtime errors into compile-time errors. Brek writes a TypeScript type for the configuration object.
+
+### Easy to use, and stable
+
+- All settings live in simple, logic-free `.json` files.
+- Adds structure and organization to your configuration.
+- See what is being overridden, and where.
+- Small, modular, and unit-tested. **No dependencies.**
+
+### Flexible and powerful
+
+- Environment, deployment, and user, with a [sensible merge strategy](site/src/content/docs/merge-strategy.md).
+- [Overrides via the CLI](site/src/content/docs/cli-env-overrides.md) without polluting the argument namespace.
+- Fast. Runtime work happens once, during app startup.
+- Put [environment variables](site/src/content/docs/environment-variables.md) directly in the JSON.
+
+### Dynamic loading
+
+- AWS Secrets Manager, AWS Parameter Store, HashiCorp Vault, or your own function.
+- Custom logic lives in [loaders](site/src/content/docs/loaders.md). The config file stays free of code.
+- A small plugin interface you can share and reuse.
 
 ## Quick start
 
