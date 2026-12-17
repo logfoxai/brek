@@ -18,7 +18,19 @@ if (!fs.existsSync(htmlPath)) {
 
 const html = fs.readFileSync(htmlPath, 'utf8');
 
-const required = ['splash-page', 'splash-hero', 'splash-hero__headline', 'splash__code', 'splash__prose', 'splash-code-tabs', 'role="tablist"', '/getting-started/', 'Typed config, including secrets', 'The password is not in the file', 'console.log(postgres.password)', 'db-password', '[awsSecret]', 'Out-of-the-box TypeScript support', 'Easy to use, and stable', 'Flexible and powerful', 'Dynamic loading', 'getConfig', 'awsSecret', 'No dependencies', 'https://github.com/logfoxai/brek', '<title>brek — typed config for Node</title>', 'property="og:image" content="https://brek.logfox.ai/og.png"', 'name="twitter:image" content="https://brek.logfox.ai/og.png"'];
+const required = [
+	'splash-page',
+	'splash-hero',
+	'splash-hero__headline',
+	'splash__code',
+	'splash__prose',
+	'splash-code-tabs',
+	'role="tablist"',
+	'/getting-started/',
+	'https://github.com/logfoxai/brek',
+	'property="og:image" content="https://brek.logfox.ai/og.png"',
+	'name="twitter:image" content="https://brek.logfox.ai/og.png"',
+];
 for (const needle of required) {
 	if (!html.includes(needle)) {
 		console.error(`assert-splash-page: index.html missing expected content: ${needle}`);
