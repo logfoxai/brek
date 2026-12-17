@@ -52,29 +52,31 @@ console.log(postgres.bar); // undefined, and TypeScript errors at compile time
 
 ## Features
 
-### Out-of-the-box TypeScript support
+### **🔒 Out-of-the-box Typescript support**
 
-- Turn runtime errors into compile-time errors. Brek writes a TypeScript type for the configuration object.
+- Turn your runtime errors into safer compile-time errors! Automatically generated Typescript type definition for configuration object
 
-### Easy to use, and stable
+### **😃 Easy-to-use & stable**
 
-- All settings live in simple, logic-free `.json` files.
-- Adds structure and organization to your configuration.
-- See what is being overridden, and where.
-- Small, modular, and unit-tested. **No dependencies.**
+- All settings are in simple, logic free `.json` files.
+- Adds structure and organization to your configuration files
+- Easily see what is being overridden and where
+- Comprehensive yet easy to understand documentation
+- Small, modular, and unit-tested codebase written in Typescript.
+- **No dependencies**!
 
-### Flexible and powerful
+### **💪 Flexible & powerful**
 
-- Environment, deployment, and user, with a [sensible merge strategy](site/src/content/docs/merge-strategy.md).
-- [Overrides via the CLI](site/src/content/docs/cli-env-overrides.md) without polluting the argument namespace.
-- Fast. Runtime work happens once, during app startup.
-- Put [environment variables](site/src/content/docs/environment-variables.md) directly in the JSON.
+- Differentiates between concepts such as `environment`, `deployment`, and `user` and provides an out-of-the-box solution with a [sensible merge strategy](site/src/content/docs/merge-strategy.md)
+- Provides for [overrides via CLI](site/src/content/docs/cli-env-overrides.md) without polluting the CLI argument namespace
+- Fast. Runtime processing is done once during app initialization only.
+- Put [environment variables](site/src/content/docs/environment-variables.md) directly into .json files
 
-### Dynamic loading
+### **🤖 Dynamic loading**
 
-- AWS Secrets Manager, AWS Parameter Store, HashiCorp Vault, or your own function.
-- Custom logic lives in [loaders](site/src/content/docs/loaders.md). The config file stays free of code.
-- A small plugin interface you can share and reuse.
+- Great for AWS Secrets Manager, AWS Parameter Store, HashiCorp Vault, or custom dynamic runtime functions
+- Any custom logic lives in [loaders](site/src/content/docs/loaders.md), keeping your config files logic-free
+- Provides an easy sharable and reusable plugin interface for sharing or re-use
 
 ## Quick start
 
