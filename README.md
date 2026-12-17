@@ -13,7 +13,7 @@
 [![CI](https://github.com/logfoxai/brek/actions/workflows/ci.yml/badge.svg)](https://github.com/logfoxai/brek/actions/workflows/ci.yml)
 [![AutoRel](https://img.shields.io/badge/%F0%9F%9A%80%20AutoRel-2D4DDE)](https://github.com/logfoxai/autorel)
 
-Settings live in JSON, committed with the code. Brek writes the TypeScript type, so a missing or misspelled key fails the build instead of production.
+Settings live in JSON, committed with the code. Brek writes the TypeScript type, so a missing or misspelled key fails the build instead of production. Ideal for dynamic environments and securely managing secrets like those in [AWS Secrets Manager](https://github.com/logfoxai/brek-loader-aws-secrets-manager).
 
 Brek stands for **B**locking **R**esolution of **E**nvironment **K**eys.
 

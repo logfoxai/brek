@@ -41,13 +41,14 @@ console.log(postgres.bar); // undefined, and TypeScript errors at compile time
 
 <SplashPage
     title="brek — structured config for Node"
-    description="Structured config for Node. JSON committed with the code, a generated type, and loaders for secrets. A missing key fails the build instead of production."
+    description="Structured config for Node. JSON committed with the code, a generated type, and secrets such as AWS Secrets Manager. A missing key fails the build instead of production."
 >
     <SplashHero meta={['No dependencies', 'TypeScript', 'MIT']}>
         Structured config, not env files
         <Fragment slot="lead">
             Settings live in JSON, committed with the code. Brek writes the TypeScript type, so a
-            missing or misspelled key fails the build instead of production.
+            missing or misspelled key fails the build instead of production. Ideal for dynamic
+            environments and securely managing secrets like those in <a href="https://github.com/logfoxai/brek-loader-aws-secrets-manager">AWS Secrets Manager</a>.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton

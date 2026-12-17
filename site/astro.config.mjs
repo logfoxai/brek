@@ -7,7 +7,7 @@ export default defineConfig(
         site: 'https://brek.logfox.ai',
         repo: 'logfoxai/brek',
         description:
-            'Structured config for Node. JSON committed with the code, a generated type, and loaders for secrets. A missing key fails the build instead of production.',
+            'Structured config for Node. JSON committed with the code, a generated type, and secrets such as AWS Secrets Manager. A missing key fails the build instead of production.',
         ogImageAlt: 'brek — structured config for Node',
         search: {
             lead: 'Search config, loaders, the CLI, and more.',
